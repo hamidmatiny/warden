@@ -10,7 +10,7 @@ ENV VITE_USE_MSW=false
 ENV VITE_API_BASE_URL=
 RUN npm run build
 
-FROM ruby:3.3-bookworm
+FROM ruby:3.3.5-bookworm
 
 WORKDIR /app
 
