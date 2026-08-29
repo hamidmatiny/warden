@@ -1,0 +1,22 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("POSTGRES_HOST", "localhost") %>
+  port: <%= ENV.fetch("POSTGRES_PORT", 9432) %>
+  username: warden
+  password: warden
+
+development:
+  <<: *default
+  database: warden_development
+
+test:
+  <<: *default
+  database: warden_test
+
+production:
+  <<: *default
+  database: warden_production
+  username: <%= ENV.fetch("POSTGRES_USER", "warden") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "warden") %>
