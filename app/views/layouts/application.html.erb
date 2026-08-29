@@ -3,9 +3,23 @@
   <head>
     <title>Warden</title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <%= csrf_meta_tags %>
+    <% if File.exist?(Rails.root.join("public/spa/warden.css")) %>
+      <link rel="stylesheet" href="/spa/warden.css">
+    <% end %>
   </head>
   <body>
     <div id="app"><%= yield %></div>
+    <% if File.exist?(Rails.root.join("public/spa/warden.js")) %>
+      <script type="module" src="/spa/warden.js"></script>
+    <% else %>
+      <p style="font-family: sans-serif; padding: 1.5rem;">
+        Vue assets are not in <code>public/spa/</code>.
+        Standalone: <code>cd frontend && npm run dev</code> (MSW, port 9417).
+        Rails-served: <code>VITE_USE_MSW=false npm run build</code> from <code>frontend/</code>,
+        then reload this page.
+      </p>
+    <% end %>
   </body>
 </html>

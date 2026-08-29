@@ -1,3 +1,15 @@
+FROM node:22-bookworm-slim AS frontend
+
+WORKDIR /src/frontend
+
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+
+COPY frontend/ ./
+ENV VITE_USE_MSW=false
+ENV VITE_API_BASE_URL=
+RUN npm run build
+
 FROM ruby:3.3-bookworm
 
 WORKDIR /app
@@ -8,11 +20,14 @@ RUN apt-get update \
         libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-COPY Gemfile* ./
+COPY Gemfile Gemfile.lock* ./
 RUN bundle install
 
 COPY . .
+COPY --from=frontend /src/public/spa /app/public/spa
+
+RUN chmod +x bin/docker-entrypoint bin/rails bin/rake bin/setup
 
 EXPOSE 9400
 
-CMD rails server -b 0.0.0.0 -p 9400
+CMD ["bin/docker-entrypoint", "web"]

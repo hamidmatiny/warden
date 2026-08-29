@@ -12,7 +12,9 @@ x-app-environment: &app-environment
   NEO4J_PASSWORD: warden-dev
   PORT: "9400"
   RAILS_ENV: development
+  RAILS_SERVE_STATIC_FILES: "true"
   SECRET_KEY_BASE: dev-insecure-warden
+  DEVISE_JWT_SECRET_KEY: dev-insecure-warden
 
 services:
   postgres:
@@ -76,7 +78,7 @@ services:
 
   web:
     build: .
-    command: bundle exec rails server -b 0.0.0.0 -p 9400
+    command: ["bin/docker-entrypoint", "web"]
     ports:
       - "9400:9400"
     environment:
@@ -93,7 +95,7 @@ services:
 
   worker:
     build: .
-    command: bundle exec sidekiq
+    command: ["bin/docker-entrypoint", "worker"]
     environment:
       <<: *app-environment
     depends_on:
