@@ -59,8 +59,10 @@ module Graph
 
       deps, vulns, calls = projection_rows(asset)
 
+      # Neo4j 5 rejects data writes in the same transaction as schema changes.
+      ensure_constraints!
+
       Graph::Client.write do |tx|
-        CONSTRAINTS.each { |cypher| tx.run(cypher) }
         tx.run(MERGE_ASSET, { pg_id: asset.id, name: asset.name, kind: asset.kind })
         tx.run(CLEAR_EDGES, { pg_id: asset.id })
         tx.run(MERGE_DEPS, { asset_pg_id: asset.id, deps: deps }) if deps.any?
@@ -72,6 +74,12 @@ module Graph
     end
 
     private
+
+    def ensure_constraints!
+      Graph::Client.write do |tx|
+        CONSTRAINTS.each { |cypher| tx.run(cypher) }
+      end
+    end
 
     def projection_rows(asset)
       deps = asset.dependencies.map do |dependency|

@@ -30,6 +30,7 @@ RSpec.describe "GET /api/v1/assets/:id/blast_radius", type: :request do
   end
 
   describe "against Neo4j", :neo4j do
+    include_context "live neo4j"
     def seed_log4shell_graph
       payments = create(:asset, name: "payments-api", kind: "service")
       checkout = create(:asset, name: "checkout-bff", kind: "service")
@@ -61,10 +62,6 @@ RSpec.describe "GET /api/v1/assets/:id/blast_radius", type: :request do
       [payments, checkout, gateway].each { |asset| GraphSyncJob.perform_now(asset.id) }
 
       { payments: payments, checkout: checkout, gateway: gateway, log4j: log4j, curl: curl }
-    end
-
-    before do
-      pending "Neo4j is down — :neo4j request spec cannot run the Cypher traversal" unless Graph::Client.available?
     end
 
     after do

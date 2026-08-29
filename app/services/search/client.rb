@@ -48,5 +48,22 @@ module Search
     def search(name, body)
       raw.search(index: name, body: body)
     end
+
+    def available?
+      response = raw.cluster.health
+      payload = unwrap(response)
+      %w[green yellow].include?(payload["status"].to_s)
+    rescue StandardError
+      false
+    end
+
+    private
+
+    def unwrap(response)
+      return response.stringify_keys if response.is_a?(Hash)
+      return unwrap(response.body) if response.respond_to?(:body)
+
+      response.respond_to?(:to_h) ? response.to_h.transform_keys(&:to_s) : {}
+    end
   end
 end

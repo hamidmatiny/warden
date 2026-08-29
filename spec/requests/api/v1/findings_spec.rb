@@ -16,9 +16,9 @@ RSpec.describe "API V1 findings", type: :request do
   end
 
   describe "GET /api/v1/findings", :elasticsearch do
+    include_context "live elasticsearch"
+
     before do
-      pending "operator: start compose elasticsearch" if ENV["ELASTICSEARCH_URL"].blank?
-      skip "operator: start compose elasticsearch" if ENV["ELASTICSEARCH_URL"].blank?
       Search::IndexMapping.reset!
     end
 

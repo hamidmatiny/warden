@@ -9,7 +9,12 @@ gem "bootsnap", require: false
 gem "rack-cors"
 
 gem "redis"
-gem "sidekiq"
+# Sidekiq 8 requires connection_pool >= 3.0. neo4j-ruby-driver 4.4.x
+# calls TimedStack.new(size) (positional); connection_pool 3.x only
+# accepts size:. Stay on Sidekiq 7 + connection_pool 2.5 until we can
+# take neo4j-ruby-driver 6 (Ruby >= 3.4).
+gem "sidekiq", "~> 7.3"
+gem "connection_pool", "~> 2.5.5"
 
 # Phase B search/graph — require from those services, not at boot.
 gem "elasticsearch", "~> 8", require: false
