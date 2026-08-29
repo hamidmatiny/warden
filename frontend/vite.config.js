@@ -21,7 +21,8 @@ export default defineConfig(({ command }) => ({
     outDir: path.resolve(frontendRoot, '../public/spa'),
     emptyOutDir: true,
     rollupOptions: {
-      input: path.resolve(frontendRoot, 'src/main.js'),
+      // index.html is the entry so the compose image gets a real SPA shell
+      // at public/spa/index.html (scripts/hrefs keep the /spa/ base).
       output: {
         entryFileNames: 'warden.js',
         chunkFileNames: 'warden-[name].js',
