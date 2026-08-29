@@ -54,7 +54,7 @@ module Api
       private
 
       def finding
-        @finding ||= Finding.includes(dependency: :asset, :vulnerability).find(params[:id])
+        @finding ||= Finding.includes(:vulnerability, dependency: :asset).find(params[:id])
       end
 
       def search_params
@@ -76,7 +76,7 @@ module Api
       def records_by_ids(ids)
         return {} if ids.blank?
 
-        Finding.includes(dependency: :asset, :vulnerability).where(id: ids).index_by(&:id)
+        Finding.includes(:vulnerability, dependency: :asset).where(id: ids).index_by(&:id)
       end
 
       def not_found

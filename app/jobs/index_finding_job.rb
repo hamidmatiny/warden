@@ -2,7 +2,7 @@ class IndexFindingJob < ApplicationJob
   queue_as :search
 
   def perform(finding_id)
-    finding = Finding.includes(dependency: :asset, :vulnerability).find_by(id: finding_id)
+    finding = Finding.includes(:vulnerability, dependency: :asset).find_by(id: finding_id)
     client = Search::Client.instance
     index = Search::IndexMapping.index_name
 
