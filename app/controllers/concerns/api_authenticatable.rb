@@ -42,7 +42,8 @@ module ApiAuthenticatable
   end
 
   def jwt_revoked?(payload, user)
-    Devise::JWT::RevocationStrategies::JTIMatcher.jwt_revoked?(payload, user)
+    # devise-jwt 0.13 defines this on the including model (User), not on the module.
+    user.class.jwt_revoked?(payload, user)
   end
 
   def render_unauthorized(message)

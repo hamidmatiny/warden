@@ -5,7 +5,10 @@ RSpec.describe User, type: :model do
 
   it { is_expected.to validate_presence_of(:email) }
   it { is_expected.to validate_uniqueness_of(:email).case_insensitive }
-  it { is_expected.to validate_presence_of(:password) }
+
+  # Devise :validatable already adds presence of password when password_required?
+  # (new records). shoulda-matchers against a persisted subject skip that check.
+  it { expect(build(:user)).to validate_presence_of(:password) }
 
   it "does not allow two users with the same email" do
     create(:user, email: "op@example.com")
