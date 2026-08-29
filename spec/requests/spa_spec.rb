@@ -37,4 +37,20 @@ RSpec.describe "SPA shell", type: :request do
     expect(response).to have_http_status(:unauthorized)
     expect(response.media_type).to eq("application/json")
   end
+
+  [
+    { "HTTP_ACCEPT" => "*/*" },
+    { "HTTP_ACCEPT" => "application/json" },
+    { "HTTP_ACCEPT" => "text/html" },
+    { "HTTP_ACCEPT" => "", "HTTP_USER_AGENT" => "" }
+  ].each do |headers|
+    it "returns the shell for #{headers.inspect}" do
+      get "/", headers: headers
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/html")
+      expect(response.body).to include("Warden SPA")
+    end
+  end
 end
+

@@ -30,7 +30,7 @@ async function submit() {
 <template>
   <section class="card auth-card">
     <h1>{{ mode === 'register' ? 'Create operator' : 'Sign in' }}</h1>
-    <p class="muted">MSW accepts any password for <code>op@example.com</code>.</p>
+    <p class="muted">Local demo operator: <code>op@example.com</code> / <code>password123</code></p>
     <p v-if="error" class="banner error" data-testid="auth-error">{{ error }}</p>
     <form class="auth-form" @submit.prevent="submit">
       <div class="field">
