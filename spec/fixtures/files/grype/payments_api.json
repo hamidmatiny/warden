@@ -1,0 +1,51 @@
+{
+  "source": {
+    "target": "payments-api"
+  },
+  "matches": [
+    {
+      "vulnerability": {
+        "id": "CVE-2021-44228",
+        "severity": "Critical",
+        "description": "Apache Log4j2 JNDI features used in configuration, log messages, and parameters do not protect against attacker-controlled LDAP and other JNDI related endpoints.",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+      },
+      "artifact": {
+        "name": "log4j-core",
+        "version": "2.14.1",
+        "type": "java-archive",
+        "language": "java",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2022-22965",
+        "severity": "Critical",
+        "description": "A Spring MVC or Spring WebFlux application running on JDK 9+ may be vulnerable to remote code execution via data binding (Spring4Shell).",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2022-22965"
+      },
+      "artifact": {
+        "name": "spring-webmvc",
+        "version": "5.3.16",
+        "type": "java-archive",
+        "language": "java",
+        "purl": "pkg:maven/org.springframework/spring-webmvc@5.3.16"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2023-38545",
+        "severity": "High",
+        "description": "curl can overflow a heap-based buffer in the SOCKS5 proxy handshake.",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2023-38545"
+      },
+      "artifact": {
+        "name": "curl",
+        "version": "8.3.0",
+        "language": "c",
+        "purl": "pkg:generic/curl@8.3.0"
+      }
+    }
+  ]
+}
