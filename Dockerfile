@@ -1,0 +1,18 @@
+FROM ruby:3.3-bookworm
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY Gemfile* ./
+RUN bundle install
+
+COPY . .
+
+EXPOSE 9400
+
+CMD rails server -b 0.0.0.0 -p 9400
